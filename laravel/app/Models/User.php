@@ -2,31 +2,28 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Hidden;
+use App\Enums\Role;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
-
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+    protected $primaryKey = 'id_user';
+    public function getRouteKeyName(): string { return 'id_user'; }
+    protected $fillable = ['nama', 'username', 'password', 'role', 'hari_piket', 'no_hp'];
+    protected $hidden = ['password', 'remember_token'];
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'role' => Role::class,
         ];
     }
+    public function kunjungan() { return $this->hasMany(Kunjungan::class, 'id_petugas', 'id_user'); }
+    public function izinAkses() { return $this->hasMany(IzinAkses::class, 'disetujui_oleh', 'id_user'); }
+    public function penjemputan() { return $this->hasMany(Penjemputan::class, 'id_petugas', 'id_user'); }
+    public function isSatpam(): bool { return $this->role === Role::SATPAM; }
+    public function isGuruPiket(): bool { return $this->role === Role::GURU_PIKET; }
 }

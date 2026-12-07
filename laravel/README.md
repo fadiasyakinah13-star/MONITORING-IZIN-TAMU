@@ -1,3 +1,22 @@
+## Menjalankan di XAMPP
+
+1. Pastikan Apache dan MySQL/MariaDB aktif di XAMPP. Aktifkan `extension=gd` dan `extension=zip` pada `C:\xamppp\php\php.ini`, lalu restart Apache.
+2. Buat database MySQL bernama `monitoring_izin` jika belum tersedia. Konfigurasi lokal ada di `.env` (host `127.0.0.1`, port `3306`, pengguna default XAMPP `root`).
+3. Dari folder proyek, pasang dependency dan siapkan data:
+
+   ```powershell
+   C:\xamppp\php\php.exe C:\composer\composer.phar install
+   C:\xamppp\php\php.exe artisan migrate --seed
+   C:\xamppp\php\php.exe artisan storage:link
+   C:\xamppp\php\php.exe artisan schedule:work
+   ```
+
+4. Buka `http://localhost/MONITORING%20IZIN/MONITORING-IZIN-TAMU/laravel/public`.
+
+Akun uji lokal: `gurupiket` / `password` dan `satpam` / `password`. Ganti password sebelum penggunaan nyata.
+
+> XAMPP pada komputer ini menjalankan MariaDB 10.4.32. Jika password MySQL `root` tidak kosong, sesuaikan `DB_PASSWORD` di `.env`.
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
