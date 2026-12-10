@@ -13,6 +13,7 @@ class DashboardController extends Controller
             'hari_ini'=>Kunjungan::hariIni()->count(),
         ];
         $aktif=Kunjungan::with(['tamu','keperluan','izinAkses.zonaAkses'])->aktif()->latest('waktu_masuk')->get();
-        return view('satpam.dashboard',compact('ringkasan','aktif'));
+        $menunggu=Kunjungan::with(['tamu','keperluan'])->menungguIzin()->latest('waktu_daftar')->take(5)->get();
+        return view('satpam.dashboard',compact('ringkasan','aktif','menunggu'));
     }
 }

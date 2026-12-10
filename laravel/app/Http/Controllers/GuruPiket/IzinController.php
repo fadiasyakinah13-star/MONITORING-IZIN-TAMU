@@ -6,7 +6,11 @@ use Illuminate\Http\Request;
 use App\Notifications\PermintaanIzinBaru;
 class IzinController extends Controller
 {
-    public function index() { $kunjungan=Kunjungan::with(['tamu','keperluan'])->menungguIzin()->latest()->paginate(15); return view('guru-piket.izin',compact('kunjungan')); }
+    public function index() {
+        $kunjungan=Kunjungan::with(['tamu','keperluan'])->menungguIzin()->latest()->paginate(15);
+        $zona=ZonaAkses::orderBy('nama_zona')->get();
+        return view('guru-piket.izin',compact('kunjungan','zona'));
+    }
     public function setujui(Request $request,Kunjungan $kunjungan)
     {
         $data=$request->validate(['id_zona'=>'required|exists:zona_akses,id_zona','durasi'=>'required|integer|min:5|max:480']);
